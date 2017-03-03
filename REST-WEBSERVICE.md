@@ -133,7 +133,7 @@ Step 3: Coding
 
 @Id and @GeneratedValue denotes the primary key and that the value needs to be generated automatically.
 
-    package com.pintravel.entity;
+   `package com.pintravel.entity;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -181,5 +181,5 @@ public class User {
   public void setLastName(String lastName) {
     this.lastName = lastName;
   }
-}
+}`
 
