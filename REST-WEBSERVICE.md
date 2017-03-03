@@ -7,100 +7,100 @@ Here I would post code needed to update / retrieve data from DB and how it could
 Step 1: operations on MongoDB with image and video
 
 1. Save image in DB
-    public void saveImageToDB(){
-                // Both methods are deprecated but are needed to implement GridFS
-    Mongo mongo = new Mongo("localhost", 27017);
-    DB db = mongo.getDB("employeeportal");
-    
-    try{
-      File imageFile = new File("<local path to image>/2.jpg");
-      GridFS gfsPhoto = new GridFS(db, "photo");
-      GridFSInputFile gfsFile = gfsPhoto.createFile(imageFile);
-                        // Set a unique file name for ease of access
-      gfsFile.setFilename("ruby");
-      gfsFile.save();
-    } catch(IOException | MongoException e){
-      System.out.println("Error in saving" +e);
-    }
-    
-  }
+        public void saveImageToDB(){
+                   // Both methods are deprecated but are needed to implement GridFS
+        Mongo mongo = new Mongo("localhost", 27017);
+        DB db = mongo.getDB("employeeportal");
+        
+        try{
+          File imageFile = new File("<local path to image>/2.jpg");
+          GridFS gfsPhoto = new GridFS(db, "photo");
+          GridFSInputFile gfsFile = gfsPhoto.createFile(imageFile);
+                            // Set a unique file name for ease of access
+          gfsFile.setFilename("ruby");
+          gfsFile.save();
+        } catch(IOException | MongoException e){
+          System.out.println("Error in saving" +e);
+        }
+        
+      }
 2. Retrieving image
 
-    public InputStream getImage(String id){
-    Mongo mongo = new Mongo("localhost", 27017);
-    DB db = mongo.getDB("employeeportal");
-    InputStream inputStream = null;
-    try{
-    String fileName ="ruby";
-    GridFS gfsPhoto = new GridFS( db,"photo");
-    GridFSDBFile imageForOutput = gfsPhoto.findOne(fileName);
-    inputStream = imageForOutput.getInputStream();
-    } catch(MongoException m){
-      System.out.println("Error" +m);
-    }
-    return inputStream;
-  }
+        public InputStream getImage(String id){
+        Mongo mongo = new Mongo("localhost", 27017);
+        DB db = mongo.getDB("employeeportal");
+        InputStream inputStream = null;
+        try{
+        String fileName ="ruby";
+        GridFS gfsPhoto = new GridFS( db,"photo");
+        GridFSDBFile imageForOutput = gfsPhoto.findOne(fileName);
+        inputStream = imageForOutput.getInputStream();
+        } catch(MongoException m){
+          System.out.println("Error" +m);
+        }
+        return inputStream;
+      }
 
 Now, lets save video in the DB
 
-    public void saveVideoToDB(){
-    Mongo mongo = new Mongo("localhost", 27017);
-    DB db = mongo.getDB("employeeportal");
+        public void saveVideoToDB(){
+        Mongo mongo = new Mongo("localhost", 27017);
+        DB db = mongo.getDB("employeeportal");
     
-    try{
-      File imageFile = new File("<local path>/7534.mp4");
-      GridFS gfsPhoto = new GridFS(db, "video");
-      GridFSInputFile gfsFile = gfsPhoto.createFile(imageFile);
-      gfsFile.setFilename("rubyVideo");
-      gfsFile.save();
-    } catch(IOException | MongoException e){
-      System.out.println("Error in saving" +e);
-    }
+        try{
+          File imageFile = new File("<local path>/7534.mp4");
+          GridFS gfsPhoto = new GridFS(db, "video");
+          GridFSInputFile gfsFile = gfsPhoto.createFile(imageFile);
+          gfsFile.setFilename("rubyVideo");
+          gfsFile.save();
+        } catch(IOException | MongoException e){
+          System.out.println("Error in saving" +e);
+        }
     
   }
 
 Retrieving video
 
-    public InputStream getVideo(String id){
-    Mongo mongo = new Mongo("localhost", 27017);
-    DB db = mongo.getDB("employeeportal");
-    InputStream inputStream = null;
-    try{
-    String fileName ="rubyVideo";
-    GridFS gfsPhoto = new GridFS( db,"video");
-    GridFSDBFile imageForOutput = gfsPhoto.findOne(fileName);
-    inputStream = imageForOutput.getInputStream();
-    } catch(MongoException m){
-      System.out.println("Error" +m);
-    }
-    return inputStream;
-  }
+        public InputStream getVideo(String id){
+        Mongo mongo = new Mongo("localhost", 27017);
+        DB db = mongo.getDB("employeeportal");
+        InputStream inputStream = null;
+        try{
+        String fileName ="rubyVideo";
+        GridFS gfsPhoto = new GridFS( db,"video");
+        GridFSDBFile imageForOutput = gfsPhoto.findOne(fileName);
+        inputStream = imageForOutput.getInputStream();
+        } catch(MongoException m){
+          System.out.println("Error" +m);
+        }
+        return inputStream;
+      }
 
 Step 2: Implementing methods for REST API
 
 1. To access image file
-     @GET
-     @Path("/verify")
-     @Produces("image/png")
-          //Provide an appropriate method name
-     public Response verifyRESTService(InputStream incomingData) {
-      InputStream image = mongoDao.getImage("");
-      ResponseBuilder response = Response.ok((Object) image);
-         response.header("Content-Disposition", "attachment; filename=image_from_server.png");
-         return response.build();
-   }
+         @GET
+         @Path("/verify")
+        @Produces("image/png")
+           //Provide an appropriate method name
+         public Response verifyRESTService(InputStream incomingData) {
+         InputStream image = mongoDao.getImage("");
+         ResponseBuilder response = Response.ok((Object) image);
+           response.header("Content-Disposition", "attachment; filename=image_from_server.png");
+           return response.build();
+    }
 
 2. To access video file
 
-    @GET
-    @Path("/video")
-    @Produces("video/mp4")
-    public Response getVideoFile(InputStream incomingData) {
-      InputStream image = mongoDao.getVideo("");
-      ResponseBuilder response = Response.ok((Object) image);
-          response.header("Content-Disposition", "attachment; filename=image_from_server.mp4");
-          return response.build();
-    }
+        @GET
+        @Path("/video")
+       @Produces("video/mp4")
+         public Response getVideoFile(InputStream incomingData) {
+         InputStream image = mongoDao.getVideo("");
+          ResponseBuilder response = Response.ok((Object) image);
+              response.header("Content-Disposition", "attachment; filename=image_from_server.mp4");
+              return response.build();
+        }
 
 Access these methods over http and you can download the image files.
 
