@@ -7,9 +7,10 @@ Here I would post code needed to update / retrieve data from DB and how it could
 Step 1: operations on MongoDB with image and video
 
 1. Save image in DB
-        public void saveImageToDB(){
+
+            public void saveImageToDB(){
                    // Both methods are deprecated but are needed to implement GridFS
-        Mongo mongo = new Mongo("localhost", 27017);
+            Mongo mongo = new Mongo("localhost", 27017);
         DB db = mongo.getDB("employeeportal");
         
         try{
