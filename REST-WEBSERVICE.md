@@ -79,28 +79,28 @@ Retrieving video
 Step 2: Implementing methods for REST API
 
 1. To access image file
-    @GET
-  @Path("/verify")
-  @Produces("image/png")
-        //Provide an appropriate method name
-  public Response verifyRESTService(InputStream incomingData) {
-    InputStream image = mongoDao.getImage("");
-    ResponseBuilder response = Response.ok((Object) image);
-        response.header("Content-Disposition", "attachment; filename=image_from_server.png");
-        return response.build();
-  }
+     @GET
+     @Path("/verify")
+     @Produces("image/png")
+          //Provide an appropriate method name
+     public Response verifyRESTService(InputStream incomingData) {
+      InputStream image = mongoDao.getImage("");
+      ResponseBuilder response = Response.ok((Object) image);
+         response.header("Content-Disposition", "attachment; filename=image_from_server.png");
+         return response.build();
+   }
 
 2. To access video file
 
     @GET
-  @Path("/video")
-  @Produces("video/mp4")
-  public Response getVideoFile(InputStream incomingData) {
-    InputStream image = mongoDao.getVideo("");
-    ResponseBuilder response = Response.ok((Object) image);
-        response.header("Content-Disposition", "attachment; filename=image_from_server.mp4");
-        return response.build();
-  }
+    @Path("/video")
+    @Produces("video/mp4")
+    public Response getVideoFile(InputStream incomingData) {
+      InputStream image = mongoDao.getVideo("");
+      ResponseBuilder response = Response.ok((Object) image);
+          response.header("Content-Disposition", "attachment; filename=image_from_server.mp4");
+          return response.build();
+    }
 
 Access these methods over http and you can download the image files.
 
@@ -243,13 +243,13 @@ curl localhost:8080/api
 
 Following output will be generated.
 
-    {
-  "_links" : {
-    "users" : {
-      "href" : "http://localhost:8080/api/users"
-    },
-    "profile" : {
-      "href" : "http://localhost:8080/api/profile"
-    }
-   }
-   }
+     {
+      "_links" : {
+       "users" : {
+        "href" : "http://localhost:8080/api/users"
+       },
+       "profile" : {
+        "href" : "http://localhost:8080/api/profile"
+       }
+      }
+      }
